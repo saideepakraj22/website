@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GET FIT Fitness Center</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #ccff00; /* Neon Lime Green */
+            --dark-bg: #111111;
+            --light-text: #ffffff;
+            --gray-text: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: rgba(0, 0, 0, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero span {
+            color: var(--primary-color);
+        }
+
+        .btn {
+            padding: 15px 30px;
+            background-color: var(--primary-color);
+            color: var(--dark-bg);
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 5px;
+            transition: transform 0.3s;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #fff;
+        }
+
+        /* Sections General */
+        section {
+            padding: 80px 10%;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        h2 span {
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--gray-text);
+            font-size: 1.1rem;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.2);
+        }
+
+        /* Classes Section */
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .class-card {
+            background-color: #1a1a1a;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            transition: 0.3s;
+            border: 1px solid #333;
+        }
+
+        .class-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-10px);
+        }
+
+        .class-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item img:hover {
+            opacity: 0.8;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            padding: 40px;
+            text-align: center;
+            border-top: 2px solid var(--primary-color);
+        }
+
+        .footer-info p {
+            color: var(--gray-text);
+            margin: 10px 0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { flex-direction: column; gap: 15px; }
+            .nav-links a { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">GET FIT</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#classes">Classes</a>
+            <a href="#gallery">Gallery</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <h1>Transform Your <br><span>Body & Mind</span></h1>
+        <p>Join the best fitness center in the city. No contracts. No excuses.</p>
+        <a href="#classes" class="btn">Start Your Journey</a>
+    </header>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2><span>About Us</span></h2>
+        <div class="about-content">
+            <div class="about-img">
+                <!-- Image of people working out -->
+                <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Gym Interior">
+            </div>
+            <div class="about-text">
+                <h3>Why Choose GET FIT?</h3>
+                <br>
+                <p>At GET FIT Fitness Center, we believe that fitness is a lifestyle, not a destination. Whether you are a beginner looking to lose weight or an athlete training for a competition, we have the equipment and the trainers to help you succeed.</p>
+                <p>Our facility features state-of-the-art cardio equipment, a dedicated free-weight zone, and a spacious studio for group classes. We are open 24/7 so you can train on your schedule.</p>
+                <a href="#contact" class="btn" style="background:transparent; border: 2px solid var(--primary-color); color: var(--primary-color);">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section id="classes">
+        <h2><span>Our Classes</span></h2>
+        <div class="classes-grid">
+            <div class="class-card">
+                <div class="class-icon">💪</div>
+                <h3>Strength Training</h3>
+                <p>Build muscle and increase power with our guided weightlifting sessions.</p>
+            </div>
+            <div class="class-card">
+                <div class="class-icon">🏃</div>
+                <h3>Cardio Blast</h3>
+                <p>High-intensity interval training to burn fat and improve endurance.</p>
+            </div>
+            <div class="class-card">
+                <div class="class-icon">🧘</div>
+                <h3>Yoga & Flexibility</h3>
+                <p>Improve your balance and flexibility while calming your mind.</p>
+            </div>
+            <div class="class-card">
+                <div class="class-icon">🥊</div>
+                <h3>Boxing</h3>
+                <p>Learn self-defense and get an incredible full-body workout.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2><span>Gallery</span></h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Weights">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Treadmill">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Gym Equipment">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Personal Trainer">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-info">
+            <h2>GET FIT Fitness Center</h2>
+            <p>123 Muscle Avenue, Fitness City, FC 90210</p>
+            <p>Phone: (555) 123-4567 | Email: info@getfit.com</p>
+            <br>
+            <p>&copy; 2023 GET FIT Fitness Center. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
